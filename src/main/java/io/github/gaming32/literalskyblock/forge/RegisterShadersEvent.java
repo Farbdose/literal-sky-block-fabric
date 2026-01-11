@@ -2,22 +2,22 @@ package io.github.gaming32.literalskyblock.forge;
 
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.client.renderer.ShaderInstance;
-import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.ResourceProvider;
 
 import java.util.List;
 import java.util.function.Consumer;
 
 public class RegisterShadersEvent {
-    private final ResourceManager resourceManager;
+    private final ResourceProvider resourceProvider;
     private final List<Pair<ShaderInstance, Consumer<ShaderInstance>>> shaderList;
 
-    public RegisterShadersEvent(ResourceManager resourceManager, List<Pair<ShaderInstance, Consumer<ShaderInstance>>> shaderList) {
-        this.resourceManager = resourceManager;
+    public RegisterShadersEvent(ResourceProvider resourceProvider, List<Pair<ShaderInstance, Consumer<ShaderInstance>>> shaderList) {
+        this.resourceProvider = resourceProvider;
         this.shaderList = shaderList;
     }
 
-    public ResourceManager getResourceManager() {
-        return resourceManager;
+    public ResourceProvider getResourceProvider() {
+        return resourceProvider;
     }
 
     public void registerShader(ShaderInstance shaderInstance, Consumer<ShaderInstance> onLoaded) {

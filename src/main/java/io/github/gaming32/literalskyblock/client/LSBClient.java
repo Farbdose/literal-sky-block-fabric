@@ -162,6 +162,6 @@ public class LSBClient implements ClientModInitializer {
     }
 
     public static void registerShaders(RegisterShadersEvent event) throws IOException {
-        event.registerShader(HackShaderInstanceResourceLocation.create(event.getResourceManager(), new ResourceLocation(LiteralSkyBlock.MOD_ID, "sky"), DefaultVertexFormat.POSITION), LSBClient::setSkyShader);
+        event.registerShader(HackShaderInstanceResourceLocation.create(event.getResourceProvider(), new ResourceLocation(LiteralSkyBlock.MOD_ID, "sky"), DefaultVertexFormat.POSITION), LSBClient::setSkyShader);
     }
 }
